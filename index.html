@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>JS Тест • 18 вопросов</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #e0e7ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .chip.warn {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      margin-bottom: 12px;
+      -webkit-user-select: text;
+      user-select: text;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Прогресс и таймер */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .q-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #6366f1);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "SF Mono", "Courier New", monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-item .letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item.selected .letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .violation-bar {
+      font-size: 12px;
+      color: var(--danger);
+      font-weight: 600;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Результат */
+    .result-hero {
+      text-align: center;
+      padding: 10px 0 6px;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 12px auto 14px;
+    }
+
+    .score-ring strong {
+      font-size: 28px;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .score-ring span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .code-copy-box {
+      background: #f8fafc;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      word-break: break-all;
+      color: var(--muted);
+      margin: 12px 0;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+
+    /* Админка */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-card .label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chart-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .chart-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 480px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge.bad {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge.mid {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Модалка */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .ans-row {
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .ans-row.right { background: var(--success-soft); border-color: #a7f3d0; }
+    .ans-row.wrong { background: var(--danger-soft); border-color: #fecaca; }
+  </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;">
+
+<div class="app">
+  <!-- Верхняя панель -->
+  <div class="top-nav">
+    <div class="brand">
+      <span class="brand-badge">JS</span>
+      <span>Онлайн-тест</span>
+    </div>
+    <button class="nav-btn" id="openAdminBtn">Админ</button>
+  </div>
+
+  <!-- 1. СТАРТ -->
+  <div id="startView" class="card">
+    <h1>JavaScript: Проверка знаний</h1>
+    <p class="subtitle">Методы массивов, строк и чисел, функции и объекты.</p>
+    <div class="chips">
+      <span class="chip">18 вопросов</span>
+      <span class="chip">1 минута на вопрос</span>
+      <span class="chip warn">Античит активен</span>
+    </div>
+    <input type="text" id="studentName" placeholder="Введите Имя и Фамилию" autocomplete="off">
+    <button class="btn" id="startBtn">Начать тест</button>
+  </div>
+
+  <!-- 2. ТЕСТ -->
+  <div id="quizView" class="card hidden">
+    <div class="quiz-head">
+      <span class="q-counter" id="qCounter">Вопрос 1 из 18</span>
+      <span class="timer-pill" id="timerPill">01:00</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="question-title" id="qTitle"></div>
+    <pre class="code-box hidden" id="qCode"></pre>
+    <div class="options-list" id="optionsList"></div>
+    <button class="btn" id="nextBtn">Далее</button>
+    <div class="violation-bar" id="violationBar">Нарушений (выходов): 0</div>
+  </div>
+
+  <!-- 3. РЕЗУЛЬТАТ -->
+  <div id="resultView" class="card hidden">
+    <div class="result-hero">
+      <h1>Тест завершён!</h1>
+      <div class="score-ring">
+        <strong id="finalScore">0</strong>
+        <span>из 18</span>
+      </div>
+      <p class="subtitle" id="finalMeta"></p>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:4px;">
+      Отправьте этот код преподавателю (скопируется по кнопке):
+    </p>
+    <div class="code-copy-box" id="resultCodeBox"></div>
+    <button class="btn" id="copyCodeBtn">Скопировать код результата</button>
+    <button class="btn btn-outline" id="restartBtn">Вернуться на главную</button>
+  </div>
+
+  <!-- 4. ВХОД В АДМИНКУ -->
+  <div id="adminLoginView" class="card hidden">
+    <h2>Вход в панель администратора</h2>
+    <p class="subtitle">Введите логин и пароль для просмотра результатов и диаграмм.</p>
+    <input type="text" id="adminLoginInput" placeholder="Логин" autocomplete="off">
+    <input type="password" id="adminPassInput" placeholder="Пароль">
+    <button class="btn" id="adminLoginBtn">Войти</button>
+    <button class="btn btn-outline" id="adminBackBtn">Назад</button>
+  </div>
+
+  <!-- 5. АДМИН ПАНЕЛЬ -->
+  <div id="adminPanelView" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2 style="margin:0;">Панель администратора</h2>
+      <button class="btn btn-outline btn-sm" style="margin:0;" id="adminLogoutBtn">Выйти</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Всего студентов</div>
+        <div class="value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Средний балл</div>
+        <div class="value" id="statAvg">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Сдали (≥ 10)</div>
+        <div class="value" style="color:var(--success);" id="statPassed">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">С нарушениями</div>
+        <div class="value" style="color:var(--danger);" id="statCheats">0</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h3>Статус сдачи (Сдал / Не сдал)</h3>
+        <canvas id="pieChart" width="280" height="170"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Баллы студентов (из 18)</h3>
+        <canvas id="barChart" width="520" height="180"></canvas>
+      </div>
+    </div>
+
+    <div class="admin-actions">
+      <button class="btn btn-sm" id="importCodeBtn">+ Добавить код студента</button>
+      <button class="btn btn-danger btn-sm" id="clearAllBtn">Очистить всё</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Студент</th>
+            <th>Балл</th>
+            <th>Статус</th>
+            <th>Выходы</th>
+            <th>Ответы</th>
+          </tr>
+        </thead>
+        <tbody id="resultsTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка (уведомления / импорт / просмотр ответов) -->
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal">
+    <h3 id="modalTitle">Уведомление</h3>
+    <div id="modalBody" style="font-size:14px; color:var(--muted); margin-bottom:16px;"></div>
+    <button class="btn" id="modalCloseBtn">Закрыть</button>
+  </div>
+</div>
+
+<script>
+  // ====== НАСТРОЙКИ АДМИНА ======
+  const ADMIN_LOGIN = "admin";
+  const ADMIN_PASS = "js2026";
+  const QUESTION_TIME = 60; // 1 минута на каждый вопрос
+  const PASS_SCORE = 10;    // от 10 из 18 — "Сдал"
+  const STORAGE_KEY = "js_test_results_v2";
+
+  // ====== 18 ВОПРОСОВ ======
+  const questions = [
+    { q: "Что выведет консоль?", code: "const a = [1, 2, 3];\nconst b = a.map(x => x * 2);\nconsole.log(a[1], b[1]);", options: ["2 4", "4 4", "2 2", "1 2"], correct: 0 },
+    { q: "Какой метод массива изменяет исходный массив?", code: "", options: ["slice()", "filter()", "splice()", "map()"], correct: 2 },
+    { q: "Что выведет код?", code: "const nums = [10, 2, 30];\nnums.sort();\nconsole.log(nums[0]);", options: ["2", "10", "30", "Ошибку"], correct: 1 },
+    { q: "Что вернёт метод find()?", code: "const arr = [4, 15, 8, 22];\nconsole.log(arr.find(n => n > 10));", options: ["[15, 22]", "15", "true", "22"], correct: 1 },
+    { q: "Какой результат даст filter()?", code: "const a = [1, 2, 3, 4].filter(x => x % 2 === 0);\nconsole.log(a.length);", options: ["4", "2", "1", "0"], correct: 1 },
+    { q: "Что выведет reduce()?", code: "const res = [1, 2, 3].reduce((acc, el) => acc + el, 5);\nconsole.log(res);", options: ["6", "11", "5", "10"], correct: 1 },
+    { q: "Какой тип вернёт toFixed()?", code: "const n = 5.678;\nconsole.log(typeof n.toFixed(1));", options: ["number", "string", "object", "boolean"], correct: 1 },
+    { q: "Что выведет консоль?", code: "console.log(parseInt('15px') + parseInt('5'));", options: ["'155'", "NaN", "20", "15"], correct: 2 },
+    { q: "Какой метод округлит 4.9 до 4?", code: "", options: ["Math.round(4.9)", "Math.ceil(4.9)", "Math.floor(4.9)", "Math.abs(4.9)"], correct: 2 },
+    { q: "Что вернёт isNaN('abc')?", code: "", options: ["true", "false", "NaN", "undefined"], correct: 0 },
+    { q: "Что выведет код?", code: "const s = '  JS  ';\nconsole.log(s.trim().length);", options: ["6", "4", "2", "0"], correct: 1 },
+    { q: "Что вернёт split()?", code: "console.log('a-b-c'.split('-')[1]);", options: ["'a'", "'b'", "'c'", "'-'"], correct: 1 },
+    { q: "Что выведет консоль?", code: "const w = 'JavaScript';\nconsole.log(w.slice(0, 4));", options: ["'Java'", "'JavaS'", "'Script'", "'avaS'"], correct: 0 },
+    { q: "Что вернёт includes()?", code: "console.log('Frontend'.includes('end'));", options: ["5", "'end'", "true", "false"], correct: 2 },
+    { q: "Что выведет код с объектом?", code: "const u = { name: 'Ali', age: 20 };\nconst c = u;\nc.age = 25;\nconsole.log(u.age);", options: ["20", "25", "undefined", "Ошибку"], correct: 1 },
+    { q: "Как получить массив ключей объекта obj?", code: "", options: ["obj.keys()", "Object.keys(obj)", "Object.values(obj)", "keys(obj)"], correct: 1 },
+    { q: "Что выведет функция?", code: "function sum(a, b = 4) {\n  return a + b;\n}\nconsole.log(sum(6));", options: ["6", "NaN", "10", "undefined"], correct: 2 },
+    { q: "Что вернёт стрелочная функция?", code: "const double = x => x * 2;\nconsole.log(double(7));", options: ["undefined", "14", "7", "Ошибку"], correct: 1 }
+  ];
+
+  // ====== СОСТОЯНИЕ ======
+  let studentName = "";
+  let currentIndex = 0;
+  let userAnswers = new Array(questions.length).fill(null);
+  let violations = 0;
+  let timeLeft = QUESTION_TIME;
+  let timerId = null;
+  let testActive = false;
+
+  // ====== ЭЛЕМЕНТЫ ======
+  const views = {
+    start: document.getElementById("startView"),
+    quiz: document.getElementById("quizView"),
+    result: document.getElementById("resultView"),
+    adminLogin: document.getElementById("adminLoginView"),
+    adminPanel: document.getElementById("adminPanelView")
+  };
+
+  function showView(name) {
+    Object.values(views).forEach(v => v.classList.add("hidden"));
+    views[name].classList.remove("hidden");
+  }
+
+  function showModal(title, htmlContent) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").innerHTML = htmlContent;
+    document.getElementById("modalBg").classList.remove("hidden");
+  }
+
+  document.getElementById("modalCloseBtn").addEventListener("click", () => {
+    document.getElementById("modalBg").classList.add("hidden");
+  });
+
+  // ====== ХРАНИЛИЩЕ ======
+  function getResults() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveResults(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  // ====== АНТИЧИТ ======
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && testActive) {
+      violations++;
+      document.getElementById("violationBar").textContent = Нарушений (выходов): ${violations};
+      showModal("⚠️ Выход зафиксирован", Вы свернули браузер или переключили вкладку (#${violations}). Это попадёт в отчёт преподавателю.);
+    }
+  });
+
+  // ====== СТАРТ ТЕСТА ======
+  document.getElementById("startBtn").addEventListener("click", () => {
+    const name = document.getElementById("studentName").value.trim();
+    if (name.length < 2) {
+      showModal("Введите имя", "Пожалуйста, укажите Имя и Фамилию перед началом.");
+      return;
+    }
+    studentName = name;
+    currentIndex = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    violations = 0;
+    document.getElementById("violationBar").textContent = "Нарушений (выходов): 0";
+    testActive = true;
+    showView("quiz");
+    renderQuestion();
+  });
+
+  function startQuestionTimer() {
+    clearInterval(timerId);
+    timeLeft = QUESTION_TIME;
+    updateTimerUI();
+    timerId = setInterval(() => {
+      timeLeft--;
+      updateTimerUI();
+      if (timeLeft <= 0) {
+        goNext(true);
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const pill = document.getElementById("timerPill");
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+    const s = String(timeLeft % 60).padStart(2, "0");
+    pill.textContent = ${m}:${s};
+    pill.classList.toggle("danger", timeLeft <= 15);
+  }
+
+  function renderQuestion() {
+    const item = questions[currentIndex];
+    document.getElementById("qCounter").textContent = Вопрос ${currentIndex + 1} из ${questions.length};
+    document.getElementById("progressFill").style.width = ${((currentIndex + 1) / questions.length) * 100}%;
+    document.getElementById("qTitle").textContent = item.q;
+
+    const codeEl = document.getElementById("qCode");
+    if (item.code) {
+      codeEl.textContent = item.code;
+      codeEl.classList.remove("hidden");
+    } else {
+      codeEl.classList.add("hidden");
+    }
+
+    const letters = ["A", "B", "C", "D"];
+    const list = document.getElementById("optionsList");
+    list.innerHTML = "";
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-item" + (userAnswers[currentIndex] === idx ? " selected" : "");
+      btn.innerHTML = <span class="letter">${letters[idx]}</span><span>${opt}</span>;
+      btn.addEventListener("click", () => {
+        userAnswers[currentIndex] = idx;
+        document.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+      list.appendChild(btn);
+    });
+
+    document.getElementById("nextBtn").textContent = currentIndex === questions.length - 1 ? "Завершить тест" : "Далее";
+    startQuestionTimer();
+  }
+
+  document.getElementById("nextBtn").addEventListener("click", () => goNext(false));
+
+  function goNext(isTimeout) {
+    if (!isTimeout && userAnswers[currentIndex] === null) {
+      showModal("Нет ответа", "Выберите один вариант или дождитесь окончания минуты.");
+      return;
+    }
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    } else {
+      finishTest();
+    }
+  }
+
+  function finishTest() {
+    testActive = false;
+    clearInterval(timerId);
+
+    let score = 0;
+    questions.forEach((q, i) => {
+      if (userAnswers[i] === q.correct) score++;
+    });
+
+    const record = {
+      name: studentName,
+      score,
+      total: questions.length,
+      violations,
+      answers: userAnswers,
+      date: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
+    };
+
+    const all = getResults();
+    all.push(record);
+    saveResults(all);
+
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(record))));
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalMeta").textContent = ${studentName} • Статус: ${score >= PASS_SCORE ? "Сдал" : "Не сдал"} • Выходов: ${violations};
+    document.getElementById("resultCodeBox").textContent = encoded;
+
+    document.getElementById("copyCodeBtn").onclick = () => {
+      navigator.clipboard?.writeText(encoded).then(() => {
+        showModal("Скопировано", "Код результата скопирован. Вставьте и отправьте его преподавателю.");
+      }).catch(() => {
+        showModal("Скопируйте вручную", "Выделите код в рамке выше и нажмите «Копировать».");
+      });
+    };
+
+    showView("result");
+  }
+
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    document.getElementById("studentName").value = "";
+    showView("start");
+  });
+
+  // ====== АДМИНКА ======
+  document.getElementById("openAdminBtn").addEventListener("click", () => {
+    if (testActive) {
+      showModal("Тест идёт", "Нельзя открыть админку во время прохождения теста.");
+      return;
+    }
+    showView("adminLogin");
+  });
+
+  document.getElementById("adminBackBtn").addEventListener("click", () => showView("start"));
+  document.getElementById("adminLogoutBtn").addEventListener("click", () => showView("start"));
+
+  document.getElementById("adminLoginBtn").addEventListener("click", () => {
+    const login = document.getElementById("adminLoginInput").value.trim();
+    const pass = document.getElementById("adminPassInput").value;
+    if (login === ADMIN_LOGIN && pass === ADMIN_PASS) {
+      document.getElementById("adminPassInput").value = "";
+      showView("adminPanel");
+      renderAdmin();
+    } else {
+      showModal("Ошибка входа", "Неверный логин или пароль.");
+    }
+  });
+
+  document.getElementById("importCodeBtn").addEventListener("click", () => {
+    showModal(
+      "Добавить код студента",
+      <textarea id="importText" rows="4" placeholder="Вставьте код результата от студента..."></textarea>
+       <button class="btn" id="doImportBtn">Сохранить в таблицу</button>
+    );
+    document.getElementById("doImportBtn").onclick = () => {
+      const raw = document.getElementById("importText").value.trim();
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (!decoded.name  typeof decoded.score !== "number") throw new Error("bad");
+        const all = getResults();
+        all.push(decoded);
+        saveResults(all);
+        document.getElementById("modalBg").classList.add("hidden");
+        renderAdmin();
+      } catch {
+        showModal("Ошибка", "Код неверный или скопирован не полностью.");
+      }
+    };
+  });
+
+  document.getElementById("clearAllBtn").addEventListener("click", () => {
+    saveResults([]);
+    renderAdmin();
+  });
+
+  function renderAdmin() {
+    const list = getResults();
+    const total = list.length;
+    const avg = total ? (list.reduce((s, r) => s + r.score, 0) / total).toFixed(1) : "0";
+    const passed = list.filter(r => r.score >= PASS_SCORE).length;
+    const cheats = list.filter(r => (r.violations  0) > 0).length;
+
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("statAvg").textContent = avg;
+    document.getElementById("statPassed").textContent = passed;
+    document.getElementById("statCheats").textContent = cheats;
+
+    // Таблица
+    const tbody = document.getElementById("resultsTableBody");
+    tbody.innerHTML = "";
+    if (!total) {
+      tbody.innerHTML = <tr><td colspan="5" style="text-align:center; color:var(--muted); padding:18px;">Пока нет результатов</td></tr>;
+    } else {
+      list.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        const isPass = r.score >= PASS_SCORE;
+        tr.innerHTML = 
+          <td><strong>${r.name}</strong><br><span style="font-size:11px;color:var(--muted);">${r.date || ""}</span></td>
+          <td><strong>${r.score} / ${r.total || 18}</strong></td>
+          <td><span class="badge ${isPass ? "ok" : "bad"}">${isPass ? "Сдал" : "Не сдал"}</span></td>
+          <td><span class="badge ${r.violations > 0 ? "mid" : "ok"}">${r.violations || 0}</span></td>
+          <td><button class="nav-btn" style="padding:5px 9px;font-size:12px;" data-idx="${idx}">Смотреть</button></td>
+        ;
+        tr.querySelector("button").onclick = () => showAnswersModal(r);
+        tbody.appendChild(tr);
+      });
+    }
+
+    drawPieChart(passed, total - passed);
+    drawBarChart(list);
+  }
+
+  function showAnswersModal(r) {
+    let html = <p style="margin-bottom:10px;"><strong>${r.name}</strong> • ${r.score}/18 • Выходов: ${r.violations || 0}</p>;
+    questions.forEach((q, i) => {
+      const userAns = r.answers ? r.answers[i] : null;
+      const ok = userAns === q.correct;
+      const userText = userAns !== null && userAns !== undefined ? q.options[userAns] : "Нет ответа";
+      const rightText = q.options[q.correct];
+      html += <div class="ans-row ${ok ? "right" : "wrong"}">
+        <strong>${i + 1}. ${ok ? "✅" : "❌"}</strong> ${q.q}<br>
+        Ответ: <b>${userText}</b> ${ok ? "" : | Верно: <b>${rightText}</b>}
+      </div>;
+    });
+    showModal("Ответы студента", html);
+  }
+
+  // Круговая диаграмма
+  function drawPieChart(passed, failed) {
+    const canvas = document.getElementById("pieChart");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const cx = 90, cy = 85, radius = 60;
+    const total = passed + failed;
+
+    if (total === 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fill();
+    } else {
+      const passAngle = (passed / total) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + passAngle);
+      ctx.fillStyle = "#10b981";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, -Math.PI / 2 + passAngle, Math.PI * 1.5);
+      ctx.fillStyle = "#ef4444";
+      ctx.fill();
+    }
+
+    // Легенда
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillStyle = "#10b981";
+    ctx.fillRect(175, 60, 12, 12);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillText(Сдали: ${passed}, 195, 71);
+
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(175, 88, 12, 12);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillText(Не сдали: ${failed}, 195, 99);
+  }
+
+  // Столбчатая диаграмма
+  function drawBarChart(list) {
+    const canvas = document.getElementById("barChart");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (!list.length) {
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Добавьте результаты для отображения графика", canvas.width / 2, 95);
+      return;
+    }
+
+    const items = list.slice(-8);
+    const padLeft = 28, padBottom = 28, padTop = 20;
+    const chartW = canvas.width - padLeft - 16;
+    const chartH = canvas.height - padBottom - padTop;
+    const barW = Math.min(42, (chartW / items.length) * 0.65);
+    const step = chartW / items.length;
+
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.beginPath();
+    ctx.moveTo(padLeft, padTop);
+    ctx.lineTo(padLeft, padTop + chartH);
+    ctx.lineTo(padLeft + chartW, padTop + chartH);
+    ctx.stroke();
+
+    items.forEach((r, i) => {
+      const h = (r.score / 18) * chartH;
+      const x = padLeft + i * step + (step - barW) / 2;
+      const y = padTop + chartH - h;
+
+      ctx.fillStyle = r.score >= PASS_SCORE ? "#4f46e5" : "#ef4444";
+      ctx.fillRect(x, y, barW, h);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(r.score, x + barW / 2, y - 5);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "11px sans-serif";
+      const shortName = r.name.length > 7 ? r.name.slice(0, 7) + "…" : r.name;
+      ctx.fillText(shortName, x + barW / 2, padTop + chartH + 16);
+    });
+  }
+</script>
+</body>
+</html>
+      
