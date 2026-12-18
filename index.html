@@ -719,6 +719,16 @@
     document.getElementById("modalBg").classList.remove("hidden");
   }
 
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
   document.getElementById("modalCloseBtn").addEventListener("click", () => {
     document.getElementById("modalBg").classList.add("hidden");
   });
@@ -740,8 +750,8 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && testActive) {
       violations++;
-      document.getElementById("violationBar").textContent = Нарушений (выходов): ${violations};
-      showModal("⚠️ Выход зафиксирован", Вы свернули браузер или переключили вкладку (#${violations}). Это попадёт в отчёт преподавателю.);
+      document.getElementById("violationBar").textContent = `Нарушений (выходов): ${violations}`;
+      showModal("⚠️ Выход зафиксирован", `Вы свернули браузер или переключили вкладку (#${violations}). Это попадёт в отчёт преподавателю.`);
     }
   });
 
@@ -779,14 +789,14 @@
     const pill = document.getElementById("timerPill");
     const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
     const s = String(timeLeft % 60).padStart(2, "0");
-    pill.textContent = ${m}:${s};
+    pill.textContent = `${m}:${s}`;
     pill.classList.toggle("danger", timeLeft <= 15);
   }
 
   function renderQuestion() {
     const item = questions[currentIndex];
-    document.getElementById("qCounter").textContent = Вопрос ${currentIndex + 1} из ${questions.length};
-    document.getElementById("progressFill").style.width = ${((currentIndex + 1) / questions.length) * 100}%;
+    document.getElementById("qCounter").textContent = `Вопрос ${currentIndex + 1} из ${questions.length}`;
+    document.getElementById("progressFill").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
     document.getElementById("qTitle").textContent = item.q;
 
     const codeEl = document.getElementById("qCode");
@@ -803,7 +813,7 @@
     item.options.forEach((opt, idx) => {
       const btn = document.createElement("button");
       btn.className = "option-item" + (userAnswers[currentIndex] === idx ? " selected" : "");
-      btn.innerHTML = <span class="letter">${letters[idx]}</span><span>${opt}</span>;
+      btn.innerHTML = `<span class="letter">${letters[idx]}</span><span>${opt}</span>`;
       btn.addEventListener("click", () => {
         userAnswers[currentIndex] = idx;
         document.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
@@ -855,11 +865,15 @@
 
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(record))));
     document.getElementById("finalScore").textContent = score;
-    document.getElementById("finalMeta").textContent = ${studentName} • Статус: ${score >= PASS_SCORE ? "Сдал" : "Не сдал"} • Выходов: ${violations};
+    document.getElementById("finalMeta").textContent = `${studentName} • Статус: ${score >= PASS_SCORE ? "Сдал" : "Не сдал"} • Выходов: ${violations}`;
     document.getElementById("resultCodeBox").textContent = encoded;
 
     document.getElementById("copyCodeBtn").onclick = () => {
-      navigator.clipboard?.writeText(encoded).then(() => {
+      if (!navigator.clipboard?.writeText) {
+        showModal("Скопируйте вручную", "Выделите код в рамке выше и нажмите «Копировать».");
+        return;
+      }
+      navigator.clipboard.writeText(encoded).then(() => {
         showModal("Скопировано", "Код результата скопирован. Вставьте и отправьте его преподавателю.");
       }).catch(() => {
         showModal("Скопируйте вручную", "Выделите код в рамке выше и нажмите «Копировать».");
@@ -901,14 +915,33 @@
   document.getElementById("importCodeBtn").addEventListener("click", () => {
     showModal(
       "Добавить код студента",
-      <textarea id="importText" rows="4" placeholder="Вставьте код результата от студента..."></textarea>
-       <button class="btn" id="doImportBtn">Сохранить в таблицу</button>
+      `<textarea id="importText" rows="4" placeholder="Вставьте код результата от студента..."></textarea>
+       <button class="btn" id="doImportBtn">Сохранить в таблицу</button>`
     );
     document.getElementById("doImportBtn").onclick = () => {
       const raw = document.getElementById("importText").value.trim();
       try {
         const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        if (!decoded.name  typeof decoded.score !== "number") throw new Error("bad");
+        if (
+          !decoded ||
+          typeof decoded.name !== "string" ||
+          decoded.name.trim().length < 2 ||
+          !Number.isInteger(decoded.score) ||
+          decoded.score < 0 ||
+          decoded.score > questions.length ||
+          (decoded.total !== undefined && decoded.total !== questions.length) ||
+          (decoded.violations !== undefined &&
+            (!Number.isInteger(decoded.violations) || decoded.violations < 0)) ||
+          (decoded.date !== undefined && typeof decoded.date !== "string") ||
+          (decoded.answers !== undefined &&
+            (!Array.isArray(decoded.answers) ||
+              decoded.answers.length !== questions.length ||
+              decoded.answers.some((answer, index) =>
+                answer !== null &&
+                (!Number.isInteger(answer) || answer < 0 || answer >= questions[index].options.length)
+              )))
+        ) throw new Error("bad");
+        decoded.name = decoded.name.trim();
         const all = getResults();
         all.push(decoded);
         saveResults(all);
@@ -930,7 +963,7 @@
     const total = list.length;
     const avg = total ? (list.reduce((s, r) => s + r.score, 0) / total).toFixed(1) : "0";
     const passed = list.filter(r => r.score >= PASS_SCORE).length;
-    const cheats = list.filter(r => (r.violations  0) > 0).length;
+    const cheats = list.filter(r => (r.violations || 0) > 0).length;
 
     document.getElementById("statTotal").textContent = total;
     document.getElementById("statAvg").textContent = avg;
@@ -941,18 +974,18 @@
     const tbody = document.getElementById("resultsTableBody");
     tbody.innerHTML = "";
     if (!total) {
-      tbody.innerHTML = <tr><td colspan="5" style="text-align:center; color:var(--muted); padding:18px;">Пока нет результатов</td></tr>;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:18px;">Пока нет результатов</td></tr>`;
     } else {
       list.forEach((r, idx) => {
         const tr = document.createElement("tr");
         const isPass = r.score >= PASS_SCORE;
-        tr.innerHTML = 
-          <td><strong>${r.name}</strong><br><span style="font-size:11px;color:var(--muted);">${r.date || ""}</span></td>
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(r.name)}</strong><br><span style="font-size:11px;color:var(--muted);">${escapeHtml(r.date || "")}</span></td>
           <td><strong>${r.score} / ${r.total || 18}</strong></td>
           <td><span class="badge ${isPass ? "ok" : "bad"}">${isPass ? "Сдал" : "Не сдал"}</span></td>
           <td><span class="badge ${r.violations > 0 ? "mid" : "ok"}">${r.violations || 0}</span></td>
           <td><button class="nav-btn" style="padding:5px 9px;font-size:12px;" data-idx="${idx}">Смотреть</button></td>
-        ;
+        `;
         tr.querySelector("button").onclick = () => showAnswersModal(r);
         tbody.appendChild(tr);
       });
@@ -963,16 +996,16 @@
   }
 
   function showAnswersModal(r) {
-    let html = <p style="margin-bottom:10px;"><strong>${r.name}</strong> • ${r.score}/18 • Выходов: ${r.violations || 0}</p>;
+    let html = `<p style="margin-bottom:10px;"><strong>${escapeHtml(r.name)}</strong> • ${r.score}/18 • Выходов: ${r.violations || 0}</p>`;
     questions.forEach((q, i) => {
       const userAns = r.answers ? r.answers[i] : null;
       const ok = userAns === q.correct;
       const userText = userAns !== null && userAns !== undefined ? q.options[userAns] : "Нет ответа";
       const rightText = q.options[q.correct];
-      html += <div class="ans-row ${ok ? "right" : "wrong"}">
+      html += `<div class="ans-row ${ok ? "right" : "wrong"}">
         <strong>${i + 1}. ${ok ? "✅" : "❌"}</strong> ${q.q}<br>
-        Ответ: <b>${userText}</b> ${ok ? "" : | Верно: <b>${rightText}</b>}
-      </div>;
+        Ответ: <b>${userText}</b> ${ok ? "" : `| Верно: <b>${rightText}</b>`}
+      </div>`;
     });
     showModal("Ответы студента", html);
   }
@@ -1011,12 +1044,12 @@
     ctx.fillStyle = "#10b981";
     ctx.fillRect(175, 60, 12, 12);
     ctx.fillStyle = "#0f172a";
-    ctx.fillText(Сдали: ${passed}, 195, 71);
+    ctx.fillText(`Сдали: ${passed}`, 195, 71);
 
     ctx.fillStyle = "#ef4444";
     ctx.fillRect(175, 88, 12, 12);
     ctx.fillStyle = "#0f172a";
-    ctx.fillText(Не сдали: ${failed}, 195, 99);
+    ctx.fillText(`Не сдали: ${failed}`, 195, 99);
   }
 
   // Столбчатая диаграмма
